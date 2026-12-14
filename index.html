@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Printed-3D | The 3D Printing Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#242424;background:#fff}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:800;color:#16845b}
+nav a{margin-left:15px;color:#333;text-decoration:none;font-size:14px}
+.hero{background:#eaf7f0;padding:55px 7%;text-align:center}
+.hero h1{font-size:36px;margin:0 0 15px}
+.hero p{color:#555;font-size:17px}
+.search{max-width:500px;margin:25px auto;display:flex}
+.search input{flex:1;padding:14px;border:1px solid #ccc;border-radius:8px 0 0 8px;font-size:16px;min-width:0}
+.search button,.btn{background:#16845b;color:white;border:0;padding:14px 20px;border-radius:8px;cursor:pointer;text-decoration:none;font-weight:bold}
+.search button{border-radius:0 8px 8px 0}
+section{padding:35px 5%}
+h2{margin-top:0}
+.categories{display:flex;gap:10px;flex-wrap:wrap}
+.categories button{border:1px solid #ddd;background:white;border-radius:22px;padding:10px 17px;cursor:pointer}
+.categories button.active{background:#16845b;color:white;border-color:#16845b}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{border:1px solid #eee;border-radius:12px;overflow:hidden}
+.photo{height:170px;background:#f2f4f2;display:flex;align-items:center;justify-content:center;font-size:65px}
+.details{padding:14px}
+.details h3{font-size:17px;margin:0 0 8px}
+.price{font-size:20px;font-weight:bold;color:#16845b}
+.sellers{background:#f4f8f5;text-align:center;padding:45px 20px}
+footer{background:#222;color:white;padding:25px;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Printed-3D</div>
+<nav>
+<a href="#products">Shop</a>
+<a href="#sell">Sell</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Discover something different.</h1>
+<p>A marketplace for unique 3D-printed creations.</p>
+<div class="search">
+<input id="search" placeholder="What are you looking for?">
+<button onclick="searchProducts()">Search</button>
+</div>
+<a class="btn" href="#products">Explore products</a>
+</div>
+
+<section>
+<h2>Shop by category</h2>
+<div class="categories">
+<button class="active" onclick="filter('all',this)">All products</button>
+<button onclick="filter('home',this)">Home & Living</button>
+<button onclick="filter('toys',this)">Toys & Gifts</button>
+<button onclick="filter('decor',this)">Decorations</button>
+<button onclick="filter('accessories',this)">Accessories</button>
+</div>
+</section>
+
+<section id="products">
+<h2>Explore the marketplace</h2>
+<div class="products" id="productList">
+<div class="card" data-category="decor">
+<div class="photo">🎄</div>
+<div class="details"><h3>Christmas decorations</h3><p>Made by independent creators</p><div class="price">From £5.00</div></div>
+</div>
+<div class="card" data-category="home">
+<div class="photo">🏠</div>
+<div class="details"><h3>Home accessories</h3><p>Give your home a unique touch</p><div class="price">Coming soon</div></div>
+</div>
+<div class="card" data-category="toys">
+<div class="photo">🧸</div>
+<div class="details"><h3>3D printed toys</h3><p>Discover creative designs</p><div class="price">Coming soon</div></div>
+</div>
+<div class="card" data-category="accessories">
+<div class="photo">💍</div>
+<div class="details"><h3>Accessories</h3><p>Something a little different</p><div class="price">Coming soon</div></div>
+</div>
+</div>
+</section>
+
+<div class="sellers" id="sell">
+<h2>Are you a 3D printing creator?</h2>
+<p>Join our growing community and sell your own creations.</p>
+<p>Free to join. Only 10% commission on product sales.</p>
+<a class="btn" href="mailto:hello@printed-3d.co.uk?subject=Seller%20registration">Register your interest</a>
+</div>
+
+<footer>
+<strong>Printed-3D</strong>
+<p>The marketplace made for 3D printing creators.</p>
+<p>© 2026 Printed-3D</p>
+</footer>
+
+<script>
+function filter(category,button){
+document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=category==='all'||card.dataset.category===category?'':'none';
+});
+}
+function searchProducts(){
+const term=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(term)?'':'none';
+});
+document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
